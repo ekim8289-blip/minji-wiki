@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>민지팀 AI 공부 위키 📚</title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --card: #1a1a24;
+    --card2: #22222f;
+    --border: #2e2e42;
+    --accent1: #a78bfa;
+    --accent2: #60a5fa;
+    --accent3: #34d399;
+    --accent4: #f472b6;
+    --accent5: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --tag-bg: #2a2a3d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', -apple-system, sans-serif; min-height: 100vh; }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #1e0a3c 0%, #0a1628 60%, #0d1f1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(167,139,250,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(96,165,250,0.06) 0%, transparent 60%);
+  }
+  header h1 { font-size: 2rem; font-weight: 800; position: relative;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  header p { color: var(--muted); margin-top: 8px; font-size: .9rem; position: relative; }
+  .badge-row { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; position: relative; }
+  .badge { background: var(--tag-bg); border: 1px solid var(--border); color: var(--muted); font-size: .75rem; padding: 4px 10px; border-radius: 999px; }
+
+  /* ── Nav ── */
+  nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 16px 24px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+  nav a { color: var(--muted); text-decoration: none; font-size: .82rem; padding: 5px 12px; border-radius: 6px; border: 1px solid transparent; transition: all .2s; white-space: nowrap; }
+  nav a:hover { background: var(--tag-bg); border-color: var(--border); color: var(--text); }
+
+  /* ── Main ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .section-icon { font-size: 1.4rem; }
+  .section-title { font-size: 1.2rem; font-weight: 700; }
+  .section-desc { color: var(--muted); font-size: .82rem; margin-top: 2px; }
+
+  /* ── Cards grid ── */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; transition: all .2s; text-decoration: none; color: inherit; display: block;
+  }
+  .card:hover { border-color: var(--accent1); background: var(--card2); transform: translateY(-2px); }
+  .card-emoji { font-size: 1.5rem; margin-bottom: 8px; }
+  .card-title { font-size: .95rem; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+  .card-desc { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+  .card-tag { display: inline-block; font-size: .7rem; padding: 2px 7px; border-radius: 4px; margin-top: 8px; font-weight: 600; }
+  .tag-purple { background: rgba(167,139,250,.15); color: var(--accent1); }
+  .tag-blue { background: rgba(96,165,250,.15); color: var(--accent2); }
+  .tag-green { background: rgba(52,211,153,.15); color: var(--accent3); }
+  .tag-pink { background: rgba(244,114,182,.15); color: var(--accent4); }
+  .tag-yellow { background: rgba(251,191,36,.15); color: var(--accent5); }
+
+  /* ── URL cards ── */
+  .url-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px;
+    text-decoration: none; color: inherit; transition: all .2s;
+  }
+  .url-card:hover { border-color: var(--accent2); background: var(--card2); }
+  .url-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .url-content { flex: 1; min-width: 0; }
+  .url-title { font-size: .88rem; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .url-sub { font-size: .75rem; color: var(--muted); line-height: 1.4; }
+  .url-link { font-size: .7rem; color: var(--accent2); margin-top: 5px; word-break: break-all; }
+  .url-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+
+  /* ── Insight boxes ── */
+  .insight { background: var(--card); border-left: 3px solid var(--accent1); border-radius: 0 10px 10px 0; padding: 14px 16px; margin-bottom: 10px; }
+  .insight.blue { border-left-color: var(--accent2); }
+  .insight.green { border-left-color: var(--accent3); }
+  .insight.pink { border-left-color: var(--accent4); }
+  .insight.yellow { border-left-color: var(--accent5); }
+  .insight-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 5px; }
+  .insight-text { font-size: .88rem; line-height: 1.6; }
+
+  /* ── Tool table ── */
+  .tool-table { width: 100%; border-collapse: collapse; }
+  .tool-table th { background: var(--card2); color: var(--muted); font-size: .78rem; font-weight: 600; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  .tool-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: .83rem; vertical-align: top; }
+  .tool-table tr:hover td { background: var(--card2); }
+  .tool-table tr:last-child td { border-bottom: none; }
+
+  /* ── Formula ── */
+  .formula { background: linear-gradient(135deg, rgba(167,139,250,.08), rgba(96,165,250,.08)); border: 1px solid rgba(167,139,250,.25); border-radius: 12px; padding: 20px 24px; margin: 16px 0; font-size: 1rem; font-weight: 700; text-align: center; letter-spacing: .03em; }
+  .formula span { color: var(--accent1); }
+  .formula .x { color: var(--muted); margin: 0 8px; }
+
+  /* ── Step list ── */
+  .steps { list-style: none; }
+  .steps li { display: flex; gap: 12px; margin-bottom: 10px; padding: 12px 14px; background: var(--card); border-radius: 9px; border: 1px solid var(--border); font-size: .85rem; line-height: 1.5; }
+  .step-num { font-size: .78rem; font-weight: 800; color: var(--accent1); background: rgba(167,139,250,.12); border-radius: 5px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Camera table ── */
+  .cam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .cam-card { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; }
+  .cam-name { font-weight: 700; font-size: .88rem; color: var(--accent2); margin-bottom: 4px; }
+  .cam-desc { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+  /* ── Quote ── */
+  .quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .quote-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .quote-text { font-size: .84rem; line-height: 1.6; color: var(--text); margin-bottom: 8px; }
+  .quote-text::before { content: '"'; color: var(--accent1); font-size: 1.1rem; }
+  .quote-text::after { content: '"'; color: var(--accent1); font-size: 1.1rem; }
+  .quote-author { font-size: .74rem; color: var(--muted); }
+
+  /* ── Warning ── */
+  .warning { background: rgba(244,114,182,.07); border: 1px solid rgba(244,114,182,.25); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; font-size: .85rem; line-height: 1.6; }
+  .warning strong { color: var(--accent4); }
+
+  /* ── Biz Prompt Cards ── */
+  .biz-source { background: rgba(167,139,250,.07); border: 1px solid rgba(167,139,250,.2); border-radius: 10px; padding: 13px 16px; font-size: .82rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .biz-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; transition: border-color .2s; }
+  .biz-card:hover { border-color: var(--accent1); }
+  .biz-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+  .biz-num { font-size: 1.4rem; font-weight: 900; color: var(--accent1); opacity: .4; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+  .biz-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .biz-when { font-size: .75rem; color: var(--accent3); }
+  .copy-btn { margin-left: auto; flex-shrink: 0; background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.3); color: var(--accent1); font-size: .78rem; font-weight: 600; padding: 6px 14px; border-radius: 7px; cursor: pointer; transition: all .2s; white-space: nowrap; }
+  .copy-btn:hover { background: rgba(167,139,250,.2); }
+  .biz-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; margin-bottom: 14px; padding: 10px 12px; background: rgba(255,255,255,.02); border-radius: 8px; border-left: 2px solid var(--accent5); }
+  .biz-prompt { background: #0a0a10; border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-size: .78rem; line-height: 1.7; color: #c4d0e8; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-family: 'Noto Sans KR', monospace; }
+  .biz-tip { background: rgba(251,191,36,.06); border: 1px solid rgba(251,191,36,.2); border-radius: 10px; padding: 14px 16px; font-size: .83rem; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .biz-tip strong { color: var(--accent5); }
+
+  /* ── Scrolltop ── */
+  .scrolltop { position: fixed; bottom: 28px; right: 28px; background: var(--accent1); color: #fff; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; border: none; box-shadow: 0 4px 16px rgba(167,139,250,.4); opacity: 0; transition: opacity .3s; }
+  .scrolltop.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 민지팀 AI 공부 위키</h1>
+  <p>단톡방의 유의미한 정보를 주제별로 총정리했습니다</p>
+  <div class="badge-row">
+    <span class="badge">🗓 2025.11 ~ 2026.04</span>
+    <span class="badge">👥 민지 · 지수 · JS · 은진</span>
+    <span class="badge">📱 카카오톡 단톡방</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#tools">🛠 AI 툴</a>
+  <a href="#camera">📷 카메라 기법</a>
+  <a href="#urls">🔗 공유 URL</a>
+  <a href="#marketing">📊 마케팅</a>
+  <a href="#youtube">🎥 유튜브 공식</a>
+  <a href="#prompt">💡 프롬프트</a>
+  <a href="#law">⚖️ 저작권/법</a>
+  <a href="#quotes">💬 명언 모음</a>
+  <a href="#bizprompt">🚀 시장분석 프롬프트</a>
+</nav>
+
+<main>
+
+  <!-- ── AI 도구 ── -->
+  <div class="section" id="tools">
+    <div class="section-header">
+      <span class="section-icon">🛠</span>
+      <div>
+        <div class="section-title">AI 도구 & 워크플로우</div>
+        <div class="section-desc">단톡방에서 실제로 쓰고 추천된 AI 툴 모음</div>
+      </div>
+    </div>
+
+    <table class="tool-table" style="margin-bottom:20px;">
+      <thead><tr><th>분야</th><th>툴</th><th>특징 / 팁</th></tr></thead>
+      <tbody>
+        <tr><td><span class="card-tag tag-purple">이미지</span></td><td>미드저니 (Midjourney)</td><td>리얼리스틱 이미지 생성 최강. ChatGPT보다 월등히 현실감 있음. 구독 만료 전 최대한 사용 권장.</td></tr>
+        <tr><td><span class="card-tag tag-purple">이미지</span></td><td>나노바나나 (NanoBanana)</td><td>AI 생성 이미지 생성. 울트라 요금제에서 Flow 연동 가능.</td></tr>
+        <tr><td><span class="card-tag tag-blue">영상</span></td><td>Flow (캐럿)</td><td>텍스트→이미지→영상 원스톱. 이용자 급증으로 크레딧 가격 오름(fast: 10크레딧/개). 이미지 업로드 후 카메라 무빙 추가.</td></tr>
+        <tr><td><span class="card-tag tag-blue">영상</span></td><td>Veo3 (Google)</td><td>AI 대화·목소리 포함 영상 생성 가능. 할아버지 목소리 등 자연스러운 음성 구현.</td></tr>
+        <tr><td><span class="card-tag tag-blue">영상</span></td><td>Sora (OpenAI)</td><td>워터마크 이슈 있었음. 워터마크 제거 AI 툴도 등장했다고 공유됨.</td></tr>
+        <tr><td><span class="card-tag tag-blue">영상</span></td><td>Kling (클링)</td><td>멤버들이 다음 구독 후보로 고려 중.</td></tr>
+        <tr><td><span class="card-tag tag-green">음악</span></td><td>Suno (수노)</td><td>배경음악 + 보컬 생성. Suno5 업데이트로 퀄리티 대폭 향상. 유료 플랜 필요.</td></tr>
+        <tr><td><span class="card-tag tag-green">음악</span></td><td>Huxfield (힉스필드)</td><td>ASMR 및 다양한 음성 스타일 입히기 가능. 영상에 자연스럽게 목소리 입혀줌.</td></tr>
+        <tr><td><span class="card-tag tag-yellow">분석/리서치</span></td><td>Notebook LM (Google)</td><td>유튜브 URL 묶어서 분석. 녹음 켜두고 회의하면 자동 대화록 정리. 크롬 확장 Grabbit으로 URL 대량 복사→붙여넣기.</td></tr>
+        <tr><td><span class="card-tag tag-yellow">분석/리서치</span></td><td>딥서치 (DeepSearch)</td><td>썸네일 대량 다운로드 후 GPT에 넣어 분석. 경쟁 채널 분석에 활용.</td></tr>
+        <tr><td><span class="card-tag tag-pink">AI 어시스턴트</span></td><td>Claude (클로드)</td><td>코드 작성 능력 탁월 → 글쓰기 퀄리티도 높음. 클로드봇을 로컬 PC에 설치하면 텔레그램으로 원격 조종 가능 (메일 알림, 요약, 파일 정리 등). Claude Code 활용.</td></tr>
+        <tr><td><span class="card-tag tag-pink">AI 어시스턴트</span></td><td>Gemini Ultra (제미나이)</td><td>구글 울트라 구독 → Notebook LM 무제한, Genie3 우선 공개. 이미지 생성은 아직 다소 미흡. AI 생성 이미지 감별 기능 추가됨.</td></tr>
+        <tr><td><span class="card-tag tag-yellow">편집/기타</span></td><td>Canva (캔바)</td><td>Claude에게 캔바 수준 수정 작업 시키기도 가능.</td></tr>
+        <tr><td><span class="card-tag tag-yellow">분석</span></td><td>Grabbit (크롬 확장)</td><td>크롬웹스토어 설치. 여러 URL 한번에 복사 → Notebook LM 대량 입력.</td></tr>
+        <tr><td><span class="card-tag tag-yellow">데이터</span></td><td>Obsidian (옵시디언)</td><td>개인 지식 관리 툴. AI와 연동 시 강력한 노트 관리 가능.</td></tr>
+        <tr><td><span class="card-tag tag-blue">3D/영상</span></td><td>Google Genie3</td><td>3D 생성 + 영상. 구글 울트라 구독자 우선 공개. 구현력 어마어마함.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="insight green">
+      <div class="insight-label">💰 비용 감각</div>
+      <div class="insight-text">AI 툴 풀로 쓰면 월 100만원도 우습게 나온다는 현실. 하지만 인건비보다 훨씬 싸니까 순익만 나오면 이득. 구독료는 팀원끼리 아이디 공유로 분담 권장.</div>
+    </div>
+  </div>
+
+  <!-- ── 카메라 기법 ── -->
+  <div class="section" id="camera">
+    <div class="section-header">
+      <span class="section-icon">📷</span>
+      <div>
+        <div class="section-title">카메라 무빙 & 앵글 기법</div>
+        <div class="section-desc">AI 영상 프롬프트에 바로 활용 가능한 촬영 기법 8가지</div>
+      </div>
+    </div>
+    <div class="cam-grid">
+      <div class="cam-card"><div class="cam-name">📍 Push-in / Pull-out</div><div class="cam-desc">카메라가 피사체에 다가가거나 멀어짐. 감정적 몰입감 또는 여운 연출.</div></div>
+      <div class="cam-card"><div class="cam-name">↔️ Pan</div><div class="cam-desc">카메라를 좌우로 회전. 공간과 피사체를 자연스럽게 연결할 때.</div></div>
+      <div class="cam-card"><div class="cam-name">↕️ Tilt</div><div class="cam-desc">카메라를 위아래로 이동. 건물 규모 강조, 인물 등장 장면에 효과적.</div></div>
+      <div class="cam-card"><div class="cam-name">🔄 Orbit</div><div class="cam-desc">피사체를 중심으로 카메라가 원형 회전. 드라마틱한 장면 연출.</div></div>
+      <div class="cam-card"><div class="cam-name">🔍 Zoom</div><div class="cam-desc">카메라 고정, 렌즈만 이동. 감정 변화나 디테일 강조. 정보 전달에 유용.</div></div>
+      <div class="cam-card"><div class="cam-name">📳 Shake</div><div class="cam-desc">불규칙하게 흔들기. 긴박한 액션, 혼란스러운 현장감 표현.</div></div>
+      <div class="cam-card"><div class="cam-name">📌 Static Shot</div><div class="cam-desc">카메라 완전 고정. 피사체 집중도를 극대화할 때.</div></div>
+      <div class="cam-card"><div class="cam-name">🎯 Tracking Shot</div><div class="cam-desc">피사체와 카메라가 함께 이동. 강렬한 몰입감 연출.</div></div>
+    </div>
+
+    <div style="margin-top:14px;"></div>
+    <div class="insight blue">
+      <div class="insight-label">🎬 상황별 최적 앵글 가이드</div>
+      <div class="insight-text">
+        고독·외로움 → High Angle + Wide Shot (여백 활용)<br>
+        위압감·공포 → Low Angle<br>
+        혼란·긴장 → Dutch Angle, Fish-eye Lens<br>
+        대화·친밀함 → Over-the-Shoulder, Bokeh<br>
+        중요 사물 → Extreme Close-up / Macro<br>
+        역동적 액션 → Motion Blur + Tracking Shot
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 공유 URL ── -->
+  <div class="section" id="urls">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <div>
+        <div class="section-title">단톡방 공유 URL 모음</div>
+        <div class="section-desc">멤버들이 실제로 공유한 링크 — 주제별 정리</div>
+      </div>
+    </div>
+
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px;">🎥 영상 레퍼런스 & 제작</p>
+    <div class="url-grid" style="margin-bottom:20px;">
+      <a class="url-card" href="https://youtu.be/tv8Dzpd9B6s" target="_blank">
+        <span class="url-icon">▶️</span>
+        <div class="url-content"><div class="url-title">AI 영상 제작 레퍼런스 #1</div><div class="url-sub">단톡방 첫날 공유된 AI 영상 제작 관련 유튜브 영상</div><div class="url-link">youtu.be/tv8Dzpd9B6s</div></div>
+      </a>
+      <a class="url-card" href="https://youtu.be/F96OACP6mK4" target="_blank">
+        <span class="url-icon">▶️</span>
+        <div class="url-content"><div class="url-title">AI 영상 제작 레퍼런스 #2</div><div class="url-sub">카메라 무빙 + AI 영상 합성 관련 영상</div><div class="url-link">youtu.be/F96OACP6mK4</div></div>
+      </a>
+      <a class="url-card" href="https://youtu.be/AiAt7UuIa5c" target="_blank">
+        <span class="url-icon">▶️</span>
+        <div class="url-content"><div class="url-title">AI 영상 예시 — 안과 광고 패러디</div><div class="url-sub">카메라 무빙, 앵글 조합을 실제로 쓴 AI 광고 영상. 수노 배경음악까지 사용.</div><div class="url-link">youtu.be/AiAt7UuIa5c</div></div>
+      </a>
+      <a class="url-card" href="https://youtu.be/TmAJ-tklKVc" target="_blank">
+        <span class="url-icon">▶️</span>
+        <div class="url-content"><div class="url-title">리얼리스틱 AI 이미지+영상 최고급 레퍼런스</div><div class="url-sub">미드저니 이미지 → Veo 영상화. 카메라 앵글+Suno 배경음악. "진짜 감독 수준"이라고 멤버들이 극찬한 영상.</div><div class="url-link">youtu.be/TmAJ-tklKVc</div></div>
+      </a>
+      <a class="url-card" href="https://youtube.com/shorts/W1OVgn5gWk0" target="_blank">
+        <span class="url-icon">▶️</span>
+        <div class="url-content"><div class="url-title">AI 쇼츠 참고 영상</div><div class="url-sub">유튜브 쇼츠 형식 AI 영상</div><div class="url-link">youtube.com/shorts/W1OVgn5gWk0</div></div>
+      </a>
+      <a class="url-card" href="https://youtube.com/shorts/RGuVXfFr3oo" target="_blank">
+        <span class="url-icon">▶️</span>
+        <div class="url-content"><div class="url-title">유튜브 쇼핑 인사이트 쇼츠</div><div class="url-sub">유튜브 쇼핑 관련 마케팅 인사이트 영상</div><div class="url-link">youtube.com/shorts/RGuVXfFr3oo</div></div>
+      </a>
+      <a class="url-card" href="https://youtube.com/video/yNcVBgky2mQ" target="_blank">
+        <span class="url-icon">📹</span>
+        <div class="url-content"><div class="url-title">AI 영상용 카메라 무빙 기법 8가지</div><div class="url-sub">푸시인·팬·쉐이크·틸트·오르빗·줌·스태틱·트래킹 설명 영상. 단톡방에서 "다 외우자"고 했던 바로 그 영상.</div><div class="url-link">youtube.com/video/yNcVBgky2mQ</div></div>
+      </a>
+      <a class="url-card" href="https://youtu.be/MHyreipZqY8" target="_blank">
+        <span class="url-icon">🛒</span>
+        <div class="url-content"><div class="url-title">네이버 쇼핑커넥트 인사이트 영상</div><div class="url-sub">7가지 마케팅 공식 + AI 활용법 + 쇼핑커넥트 실전 팁 영상</div><div class="url-link">youtu.be/MHyreipZqY8</div></div>
+      </a>
+      <a class="url-card" href="https://youtu.be/qtKpaGbiTSA" target="_blank">
+        <span class="url-icon">▶️</span>
+        <div class="url-content"><div class="url-title">AI 자동화 워크플로우 영상</div><div class="url-sub">"알아서 일 다 해주네요" — JS가 신세계라고 감탄한 영상</div><div class="url-link">youtu.be/qtKpaGbiTSA</div></div>
+      </a>
+      <a class="url-card" href="https://www.youtube.com/watch?v=MRFbUqIRun4&t=162s" target="_blank">
+        <span class="url-icon">▶️</span>
+        <div class="url-content"><div class="url-title">Notebook LM + Grabbit 활용법 (2분50초부터)</div><div class="url-sub">여러 URL 한 번에 Notebook LM에 넣는 방법. 시간 절약 최강 팁.</div><div class="url-link">youtube.com/watch?v=MRFbUqIRun4</div></div>
+      </a>
+      <a class="url-card" href="https://youtu.be/Cluz8wlIPdU" target="_blank">
+        <span class="url-icon">🇯🇵</span>
+        <div class="url-content"><div class="url-title">일본인 한국 브이로그 레퍼런스</div><div class="url-sub">버터럼 카페를 일본인 루트에 끼워넣기 위한 레퍼런스로 공유됨</div><div class="url-link">youtu.be/Cluz8wlIPdU</div></div>
+      </a>
+      <a class="url-card" href="https://youtube.com/@duktem" target="_blank">
+        <span class="url-icon">🍰</span>
+        <div class="url-content"><div class="url-title">다이어트 쿠팡 채널 레퍼런스 (@duktem)</div><div class="url-sub">여성+다이어트 조합 최강 채널. 썸네일 기법 최고 수준. "죽여"라고 극찬한 채널.</div><div class="url-link">youtube.com/@duktem</div></div>
+      </a>
+      <a class="url-card" href="https://www.youtube.com/watch?v=qoShwanDE8E" target="_blank">
+        <span class="url-icon">🧧</span>
+        <div class="url-content"><div class="url-title">염라대왕 vs 스님 이야기 (지수 채널)</div><div class="url-sub">구간마다 동영상 짧게 + 이야기식 편집. 지수가 직접 만든 영상.</div><div class="url-link">youtube.com/watch?v=qoShwanDE8E</div></div>
+      </a>
+    </div>
+
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px;margin-top:8px;">📚 공부 / 강의 자료</p>
+    <div class="url-grid" style="margin-bottom:20px;">
+      <a class="url-card" href="https://youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X" target="_blank">
+        <span class="url-icon">🎓</span>
+        <div class="url-content"><div class="url-title">스탠퍼드 AI 강의 플레이리스트</div><div class="url-sub">1월 1일 새해 첫날 민지가 공유한 스탠퍼드 AI 강의. "정보력 갑"이라고 극찬받음.</div><div class="url-link">youtube.com/playlist?list=PLoROMvodv4rNRRGdS0...</div></div>
+      </a>
+      <a class="url-card" href="https://relic-brace-dfd.notion.site/60-bibl-PDF-ver-3-0-2420b1987de980afae12eb60a5baeed3" target="_blank">
+        <span class="url-icon">📖</span>
+        <div class="url-content"><div class="url-title">60일 바이럴 PDF ver 3.0</div><div class="url-sub">쓰레드에서 줄 서서 댓글 달고 받아온 자료. 채널도 일부 공개됨. 멤버들이 "술술 읽힌다"고 평가.</div><div class="url-link">relic-brace-dfd.notion.site</div></div>
+      </a>
+      <a class="url-card" href="https://blog.naver.com/superbot999" target="_blank">
+        <span class="url-icon">📝</span>
+        <div class="url-content"><div class="url-title">AI 블로그 레퍼런스 (superbot999)</div><div class="url-sub">AI 관련 실용 정보 블로그</div><div class="url-link">blog.naver.com/superbot999</div></div>
+      </a>
+      <a class="url-card" href="https://casezero.notion.site/NOTE-AI-2d9bddadbcf480e883f4ec732057971d" target="_blank">
+        <span class="url-icon">📋</span>
+        <div class="url-content"><div class="url-title">AI 노트 정리 노션</div><div class="url-sub">프롬프트 정리 + 캔바 수정 시키기 등. "퀄 대박"이라고 평가받음.</div><div class="url-link">casezero.notion.site</div></div>
+      </a>
+      <a class="url-card" href="https://m.etnews.com/20260118000055" target="_blank">
+        <span class="url-icon">📰</span>
+        <div class="url-content"><div class="url-title">AI 생성물 표시 의무화법 뉴스</div><div class="url-sub">2026년 1월부터 시행. AI 생성물 표기 의무화, 과태료 부과. 유예기간 1년. 반드시 숙지 필요!</div><div class="url-link">m.etnews.com/20260118000055</div></div>
+      </a>
+    </div>
+
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px;margin-top:8px;">💼 창업 / 지원금 / 사업</p>
+    <div class="url-grid" style="margin-bottom:20px;">
+      <a class="url-card" href="https://mybiz.pay.naver.com/subvention/search" target="_blank">
+        <span class="url-icon">💰</span>
+        <div class="url-content"><div class="url-title">네이버 정책지원금 모음</div><div class="url-sub">창업 초기 지원금 한눈에 검색 가능. 민지가 창업 준비 중 공유.</div><div class="url-link">mybiz.pay.naver.com/subvention/search</div></div>
+      </a>
+      <a class="url-card" href="https://www.sbiz24.kr/#/pbanc/489" target="_blank">
+        <span class="url-icon">🏢</span>
+        <div class="url-content"><div class="url-title">소상공인 지원사업 공고</div><div class="url-sub">지원신청 관련 링크</div><div class="url-link">sbiz24.kr</div></div>
+      </a>
+      <a class="url-card" href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010" target="_blank">
+        <span class="url-icon">🚀</span>
+        <div class="url-content"><div class="url-title">K-스타트업 창업 지원 공고</div><div class="url-sub">중앙부처 창업 지원 공고. 통영 1.1억 / 창원 0.8억 지원.</div><div class="url-link">k-startup.go.kr</div></div>
+      </a>
+      <a class="url-card" href="https://shortform-studio.kakao.com/creatorchallenge" target="_blank">
+        <span class="url-icon">📱</span>
+        <div class="url-content"><div class="url-title">카카오 쇼폼 크리에이터 챌린지</div><div class="url-sub">카톡 내 숏폼 밀어주는 플랫폼. 시니어+30대 대상 유리. "무조건 참여해야 한다"고 추천.</div><div class="url-link">shortform-studio.kakao.com/creatorchallenge</div></div>
+      </a>
+      <a class="url-card" href="https://tally.so/r/2EAQ9p" target="_blank">
+        <span class="url-icon">🎤</span>
+        <div class="url-content"><div class="url-title">무료 웨비나 신청 (tally.so)</div><div class="url-sub">지수가 무료로 들어보자고 공유한 웨비나 링크 (2026.1.24)</div><div class="url-link">tally.so/r/2EAQ9p</div></div>
+      </a>
+    </div>
+
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px;margin-top:8px;">🛒 쿠파스 / 마케팅 / SNS</p>
+    <div class="url-grid" style="margin-bottom:8px;">
+      <a class="url-card" href="https://www.threads.com/@hamlog_ai" target="_blank">
+        <span class="url-icon">🧵</span>
+        <div class="url-content"><div class="url-title">햄로그 AI 쓰레드 계정 (@hamlog_ai)</div><div class="url-sub">쿠팡 캡처 → 유튜브 쇼핑 영상 만들기 참고. 시작한 지 얼마 안 됐는데 팔로워 빠르게 증가. "AI 감각 있다"고 평가.</div><div class="url-link">threads.com/@hamlog_ai</div></div>
+      </a>
+      <a class="url-card" href="https://www.threads.com/@ohhee_s_work" target="_blank">
+        <span class="url-icon">🎨</span>
+        <div class="url-content"><div class="url-title">미드저니 감성 계정 (@ohhee_s_work)</div><div class="url-sub">미드저니로만 만드는 계정. 색감·미감 극찬 레퍼런스. "AI도 타고남 무시 못하네."</div><div class="url-link">threads.com/@ohhee_s_work</div></div>
+      </a>
+      <a class="url-card" href="https://www.threads.com/@goldmommy26" target="_blank">
+        <span class="url-icon">✅</span>
+        <div class="url-content"><div class="url-title">쿠파스 우수 글 사례 (@goldmommy26)</div><div class="url-sub">남녀노소 대중적 소재 + 자연스러운 쿠파스 유입. "거의 만점짜리 글" 평가.</div><div class="url-link">threads.com/@goldmommy26</div></div>
+      </a>
+      <a class="url-card" href="https://www.threads.com/@infinity_kim" target="_blank">
+        <span class="url-icon">📱</span>
+        <div class="url-content"><div class="url-title">직접 만든 앱 소개 채널 (@infinity_kim)</div><div class="url-sub">바이브코딩으로 앱 만들어 소개. 광고 표시 안 해서 채널 날아간 사례 — 광고 표시 필수 교훈.</div><div class="url-link">threads.com/@infinity_kim</div></div>
+      </a>
+      <a class="url-card" href="https://www.instagram.com/airlockcompany" target="_blank">
+        <span class="url-icon">🔒</span>
+        <div class="url-content"><div class="url-title">핫한 주제+밈+AI 인스타 계정</div><div class="url-sub">트렌드 주제에 AI를 접목시킨 레퍼런스 계정. "제발 봐줘" 강추.</div><div class="url-link">instagram.com/airlockcompany</div></div>
+      </a>
+      <a class="url-card" href="https://www.instagram.com/direct_lawyer" target="_blank">
+        <span class="url-icon">⚖️</span>
+        <div class="url-content"><div class="url-title">AI 드라마 변호사 계정 (@direct_lawyer)</div><div class="url-sub">콘텐츠 4개로 1.5만 구독자 모은 신규 변호사 계정. AI 드라마 만들 때 참고.</div><div class="url-link">instagram.com/direct_lawyer</div></div>
+      </a>
+      <a class="url-card" href="https://www.instagram.com/workerwalker_bakers" target="_blank">
+        <span class="url-icon">🥖</span>
+        <div class="url-content"><div class="url-title">키즈 쿠킹 클래스 베이커리 계정</div><div class="url-sub">JS의 전 직장동료 운영. 키즈 쿠킹 클래스 잘 운영 중인 레퍼런스.</div><div class="url-link">instagram.com/workerwalker_bakers</div></div>
+      </a>
+      <a class="url-card" href="https://youtube.com/@chane_subi" target="_blank">
+        <span class="url-icon">🍳</span>
+        <div class="url-content"><div class="url-title">요리 유튜브 일반인 레퍼런스</div><div class="url-sub">요리 영상으로 크게 성장한 일반인 채널. JS가 공유.</div><div class="url-link">youtube.com/@chane_subi</div></div>
+      </a>
+      <a class="url-card" href="https://www.instagram.com/reel/DOicWqODcqD/" target="_blank">
+        <span class="url-icon">🎬</span>
+        <div class="url-content"><div class="url-title">AI 광고 영상 제작자 릴스</div><div class="url-sub">AI로만 광고 만드는 사람. 촬영 기법을 다양하게 활용. JS가 "정말 잘 안다"고 평가.</div><div class="url-link">instagram.com/reel/DOicWqODcqD</div></div>
+      </a>
+      <a class="url-card" href="https://www.instagram.com/reel/DU-jKH6kisL/" target="_blank">
+        <span class="url-icon">💡</span>
+        <div class="url-content"><div class="url-title">SNS 마케팅 꿀팁 릴스</div><div class="url-sub">알면서도 왜 맨날 모르고 넘어가냐는 팁. 멤버들 극공감.</div><div class="url-link">instagram.com/reel/DU-jKH6kisL</div></div>
+      </a>
+      <a class="url-card" href="https://deepmind.google/models/genie/" target="_blank">
+        <span class="url-icon">🌐</span>
+        <div class="url-content"><div class="url-title">Google Genie3 공식 페이지</div><div class="url-sub">3D 생성+영상 AI. "지금 채널 파고 시작하면 반응 있을 듯".</div><div class="url-link">deepmind.google/models/genie</div></div>
+      </a>
+      <a class="url-card" href="https://m.blog.naver.com/h631501/223695553800" target="_blank">
+        <span class="url-icon">📝</span>
+        <div class="url-content"><div class="url-title">유튜브 쇼핑 블로그 참고</div><div class="url-sub">아이러니·카타르시스·인간 욕망 활용한 콘텐츠 분석</div><div class="url-link">m.blog.naver.com/h631501</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── 마케팅 ── -->
+  <div class="section" id="marketing">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <div>
+        <div class="section-title">마케팅 & 쇼핑 공식</div>
+        <div class="section-desc">실제로 매출이 나는 7가지 판매 공식 + 쿠파스 실전 팁</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <ul class="steps">
+        <li><span class="step-num">1</span><div><strong>사회적 증거</strong> — "펀딩 2억 달성", "누적 리뷰 1만 개" 같은 구체적 숫자로 첫 줄에서 신뢰를 쌓아라. 한국인은 남 따라 사는 경향이 강하다.</div></li>
+        <li><span class="step-num">2</span><div><strong>앵커링 효과</strong> — 단순히 "싸다"가 아니라 "왜 싼지"를 설득해야 한다. "원래 100만원인데 지금 할인" 식으로 기준점을 먼저 제시하라.</div></li>
+        <li><span class="step-num">3</span><div><strong>틈새시장 공략</strong> — "무선청소기" 대신 "원룸 청소기 추천"처럼 키워드를 좁혀야 상위 노출 가능. 가성비 강조.</div></li>
+        <li><span class="step-num">4</span><div><strong>특장점→혜택 변환 ⭐가장 중요</strong> — "BLDC 모터"가 아니라 "항공기 모터라 더 조용하고 강력해요"처럼 고객이 얻을 혜택을 쉬운 말로 바꿔라.</div></li>
+        <li><span class="step-num">5</span><div><strong>신뢰 시그널</strong> — UV살균 99.9%, 시험성적서 등 공신력 있는 인증을 보여줘라.</div></li>
+        <li><span class="step-num">6</span><div><strong>번들링 (사은품)</strong> — "이 페이지에서만 사은품 지급"으로 고객이 지불 대비 더 많은 가치를 얻는 느낌을 줘라.</div></li>
+        <li><span class="step-num">7</span><div><strong>업셀링 + FOMO</strong> — 저렴한 제품으로 클릭 유도 후 고가 제안. "마감 임박", "마지막 기회"로 놓치는 두려움을 자극.</div></li>
+      </ul>
+    </div>
+
+    <div class="insight yellow">
+      <div class="insight-label">🛒 쿠파스 실전 꿀팁</div>
+      <div class="insight-text">
+        • AI 글은 절대 복붙 금지 — 네이버는 타이핑 방식까지 체크<br>
+        • 쿠팡 링크 &gt; 네이버 링크 (AI가 정보를 더 잘 읽어옴)<br>
+        • 포스팅 1개에 링크 최대 3개<br>
+        • 로켓프레시 추천 — 반품이 안 돼서 수수료 빠질 확률 낮음<br>
+        • 쓰레드 글에 사진 첨부하면 링크 썸네일 안 뜸 → 주의<br>
+        • 맨 앞에 [광고] 안 써도 패널티 먹음 → 반드시 표기<br>
+        • "나만 그래?" 화법이 댓글 유도에 효과적<br>
+        • 읽는 사람이 "어쩌라고?" 소리 안 나오게 → 가장 중요
+      </div>
+    </div>
+
+    <div class="insight blue" style="margin-top:10px;">
+      <div class="insight-label">🎬 쿠파스 클로드 프롬프트</div>
+      <div class="insight-text" style="font-family:monospace; font-size:.82rem; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-top:6px;">
+        이 상품으로 쿠팡 제휴링크 클릭 유도하는 글 써줘.<br>
+        인스티즈/쓰레드 말투로, 위트있고 킹받는 포인트 넣어줘.<br>
+        더 비슷한 비싼 제품이랑 비교해서 이 제품 사고싶게 써줘.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 유튜브 ── -->
+  <div class="section" id="youtube">
+    <div class="section-header">
+      <span class="section-icon">🎥</span>
+      <div>
+        <div class="section-title">유튜브 백만 구독자 공식</div>
+        <div class="section-desc">한국 상위 유튜버 18채널 분석 결과</div>
+      </div>
+    </div>
+
+    <div class="formula">
+      <span>(명확한 페르소나)</span>
+      <span class="x">×</span>
+      <span>(이미지 역전)</span>
+      <span class="x">×</span>
+      <span>(솔직함 3단계)</span>
+      <span class="x">×</span>
+      <span>(감정 리듬 설계)</span>
+      <span class="x">=</span>
+      <span>백만 구독자</span>
+    </div>
+
+    <div style="margin: 16px 0;">
+      <p style="font-size:.82rem; color:var(--muted); margin-bottom:10px;">오프닝 15분 공통 패턴 5가지</p>
+      <ul class="steps">
+        <li><span class="step-num">1</span>30초 안에 기존 이미지와 반대되는 모습 제시 (이미지 역전)</li>
+        <li><span class="step-num">2</span>웃음/공감/놀람/감동을 3~5분 간격으로 교차 배치 (감정 리듬)</li>
+        <li><span class="step-num">3</span>"다음엔 뭘까" 지속 암시하는 클리프행어 구조</li>
+        <li><span class="step-num">4</span>"연출이 아님"을 즉각 증명 — 진짜의 증거 제시</li>
+        <li><span class="step-num">5</span>채널명 = 시청자와의 약속 (개과천선·짠한형·자유부인 등)</li>
+      </ul>
+    </div>
+
+    <div class="insight pink">
+      <div class="insight-label">💎 가장 중요한 발견</div>
+      <div class="insight-text">구독자 상위 채널일수록 트렌드 의존도가 낮고 개인 매력 의존도가 높다. 트렌드는 초기 스타트에만 도움 되고, 장기 성장은 전적으로 개인 매력에 달려 있다.</div>
+    </div>
+
+    <div class="insight green" style="margin-top:10px;">
+      <div class="insight-label">💡 채널명 = 브랜드 약속 원칙</div>
+      <div class="insight-text">
+        개과천선 → 변화하겠다는 약속<br>
+        짠한형 → 술자리에서 형처럼 솔직하겠다는 약속<br>
+        자유부인 → 자유를 향해 가겠다는 약속<br>
+        밉지않은 관종언니 → 관종이지만 밉지 않겠다는 약속
+      </div>
+    </div>
+
+    <div class="insight" style="margin-top:10px;">
+      <div class="insight-label">🗺 벤치마킹 채널 컨설팅 방법</div>
+      <div class="insight-text">
+        1. 타겟 시청자는? (연령/성별/페인포인트/시청 패턴)<br>
+        2. 이 채널의 핵심 가치·USP는?<br>
+        3. 조회수 메커니즘은? (클릭·유지율·바이럴 패턴)<br>
+        4. 콘텐츠·편집 구조 패턴은? (Hook-전개-편집 리듬)<br>
+        5. 채널의 확장 전략은? (시리즈/숏츠/수익화/브랜딩)
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 프롬프트 ── -->
+  <div class="section" id="prompt">
+    <div class="section-header">
+      <span class="section-icon">💡</span>
+      <div>
+        <div class="section-title">AI 프롬프트 & 활용 전략</div>
+        <div class="section-desc">단톡방에서 검증된 프롬프트와 활용 팁</div>
+      </div>
+    </div>
+
+    <div class="insight blue" style="margin-bottom:10px;">
+      <div class="insight-label">🎬 시네마틱 스토리보드 시스템 프롬프트 핵심</div>
+      <div class="insight-text">
+        • 9컷 3x3 그리드 스토리보드로 구성 (--ar 16:9)<br>
+        • 이미지 업로드 시: 외형 묘사 전면 금지, 이미지 참조만 기술<br>
+        • 필수 태그: [Use Image 1 as Character Reference]<br>
+        • 캐릭터 일관성 유지 강제 명령 포함<br>
+        • 자막 기본 없음(Clean), 요청 시만 추가
+      </div>
+    </div>
+
+    <div class="insight green" style="margin-bottom:10px;">
+      <div class="insight-label">📺 Notebook LM 활용 팁</div>
+      <div class="insight-text">
+        • Grabbit 크롬 확장으로 유튜브 URL 대량 복사<br>
+        • 회의 중 녹음 켜두기 → 끝나면 자동 대화록 정리<br>
+        • 네이버 후기 캡처 → 노트북 LM 붙여넣기 → 고객 감동 포인트 분석
+      </div>
+    </div>
+
+    <div class="insight" style="margin-bottom:10px;">
+      <div class="insight-label">⚠️ AI 글쓰기 주의사항</div>
+      <div class="insight-text">
+        • AI가 써준 글 절대 그대로 복사/붙여넣기 금지<br>
+        • 네이버는 타이핑 방식까지 체크 → 반드시 본인 말투로 수정<br>
+        • 이미지 파일명: "키워드+숫자"로 저장해 중복 방지<br>
+        • 포스팅 1개에 링크는 3개까지만 안전
+      </div>
+    </div>
+
+    <div class="insight yellow" style="margin-bottom:10px;">
+      <div class="insight-label">🔥 쓰레드 바이럴 글 공식</div>
+      <div class="insight-text">
+        • 읽는 사람이 할 말이 있는 내용이어야 함 ("어쩌라고?" 금지)<br>
+        • "나만 그래?" 화법이 댓글 유도에 가장 효과적<br>
+        • 논란의 불씨 살짝 던지기 → 댓글 자동 유입<br>
+        • 잡소리(흥미) + 쿠파스 링크 = 황금 조합<br>
+        • 조회수 높아야 전환도 생김 → 일단 미친 듯이 올리기
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 저작권 ── -->
+  <div class="section" id="law">
+    <div class="section-header">
+      <span class="section-icon">⚖️</span>
+      <div>
+        <div class="section-title">저작권 & AI 법률 주의사항</div>
+        <div class="section-desc">2026년부터 강화되는 규제 — 필수 숙지!</div>
+      </div>
+    </div>
+
+    <div class="warning">
+      <strong>🚨 AI 생성물 표시 의무화</strong><br>
+      2026년 1월부터 시행. AI 생성물은 반드시 표기 의무. 유예기간 1년이지만 과태료 부과 대상. 유튜브에는 AI 콘텐츠 체크박스, 인스타에도 AI 표기 기능 있음. 문학창작물은 50% 이상 AI 생성 시 반드시 표기.
+    </div>
+    <div class="warning">
+      <strong>🚨 지브리체·특정 그림체 사용 주의</strong><br>
+      특정 그림체(지브리, 해리포터 등) 소급 적용은 안 되지만 현재부터 주의. 나노바나나 AI 생성물은 AI 표기 시 일단 OK이지만, 특정 레퍼런스 그림체가 있는 경우 애매. 법이 구체화되기 전까지 모니터링 필요.
+    </div>
+    <div class="warning">
+      <strong>⚠️ 광고 표기 미스</strong><br>
+      유튜브에 광고 표시 안 하면 채널 삭제 위험. 10년 채널이 날아간 사례 공유됨. 오래된 영상도 소급해서 광고 표시 안 하면 경고 대상. 자신의 앱 소개도 광고로 분류될 수 있음.
+    </div>
+    <div class="warning">
+      <strong>⚠️ 절대 금지: 자동화 어뷰징 프로그램</strong><br>
+      자동화 프로그램은 장기적으로 블로그/채널 망함. 절대 사용 금지. 짜치게 링크 껐다 켰다 하면 크리에이터들 사이에 소문나서 공짜 홍보 기회를 잃게 됨.
+    </div>
+  </div>
+
+  <!-- ── 명언 ── -->
+  <div class="section" id="quotes">
+    <div class="section-header">
+      <span class="section-icon">💬</span>
+      <div>
+        <div class="section-title">멤버들 핵심 명언 모음</div>
+        <div class="section-desc">단톡방에서 나온 진짜 인사이트</div>
+      </div>
+    </div>
+
+    <div class="quotes">
+      <div class="quote-card">
+        <div class="quote-text">머리 속 생각을 AI로 구현하는 것 자체가 기술이다. 초반에 자리잡는 게 얼마나 무서운지 알잖아 — 메신저 중에 카카오톡, 검색의 네이버처럼.</div>
+        <div class="quote-author">— 민지</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">지금이 AI 골든타임. 빨리 뛰어들지 않으면 더 빠른 사람들이 먼저 해버리고, 영원히 못 쫓아가는 수준으로 벌어져버릴 것 같아.</div>
+        <div class="quote-author">— 민지</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">이제 누가 빠르게 잘 활용해서 생성하느냐가 진짜 큰 관건. 지금은 골든타임이다.</div>
+        <div class="quote-author">— 지수</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">지금이 AI 신석기 시대라 생각하면 설렘 (주식 오를 생각)</div>
+        <div class="quote-author">— 지수 (본심 버전 😂)</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">아는 만큼 퀄이 나온다. 빨리 체득화해서 그냥 쿡 지르면 바로 활용할 수 있는 실력을 갖춰야 할 것 같아.</div>
+        <div class="quote-author">— 민지</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">잘된 거 분석은 쉽지. 근데 안 된 걸 잘 되게 만드는 게 진짜 능력이야 (강사 입장에서).</div>
+        <div class="quote-author">— 지수</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">구독자 상위 채널일수록 트렌드 의존도가 낮고 개인 매력 의존도가 높다. 트렌드는 초기 스타트에만 도움 되고, 장기 성장은 전적으로 개인 매력에 달려 있어.</div>
+        <div class="quote-author">— 분석 리포트</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">마케터+AI = 지금 완전 블루오션. 자기 마케팅의 시대야.</div>
+        <div class="quote-author">— 민지 (JS에게)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 시장분석 프롬프트 ── -->
+  <div class="section" id="bizprompt">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <div>
+        <div class="section-title">시장분석 & 사업 전략 프롬프트 7종</div>
+        <div class="section-desc">Alex Hormozi · Growth Hacker · VC 프레임워크 기반. 복사 버튼 누르면 바로 Claude/GPT에 붙여넣기 가능!</div>
+      </div>
+    </div>
+
+    <div class="biz-source">
+      📚 <strong>출처 배경</strong> — Alex Hormozi의 <em>$100M Offers</em>, 실리콘밸리 VC 표준 프레임(TAM/SAM/SOM), 영미권 Growth Hacker 방법론, 한국 AI 비즈니스 강의(디노스쿨류)를 조합·한국화한 프롬프트입니다.
+    </div>
+
+    <!-- 1 -->
+    <div class="biz-card">
+      <div class="biz-header">
+        <div class="biz-num">01</div>
+        <div>
+          <div class="biz-title">시장 구조 분석 시스템</div>
+          <div class="biz-when">📌 언제 써요? — 새 사업 아이디어가 생겼을 때, 시장 크기를 파악하고 싶을 때</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p1')">복사</button>
+      </div>
+      <div class="biz-desc">
+        TAM(전체 시장) → SAM(내가 공략 가능한 시장) → SOM(실제 먹을 수 있는 시장) 3단계로 쪼개고, 돈이 이미 흐르는 곳과 아직 안 뚫린 기회를 한눈에 보여줘요. "겉핥기 말고 구조로" 뽑아내는 게 핵심.
+      </div>
+      <pre class="biz-prompt" id="p1">당신은 산업 구조 분석 전문가입니다. 아래 지시를 엄격히 따르세요.
+
+분석 대상: "[여기에 산업명 입력 예: 유아교육 / AI 영상 제작 / 쿠팡 파트너스]"
+
+## 출력 형식 (문장 금지 — 구조화된 데이터로만)
+
+### 1. 시장 규모 (TAM → SAM → SOM)
+| 구분 | 정의 | 추정 규모 | 근거 |
+|------|------|----------|------|
+| TAM | 전체 시장 | | |
+| SAM | 공략 가능 시장 | | |
+| SOM | 실제 점유 목표 | | |
+
+### 2. 수요를 만드는 핵심 트렌드 TOP 5
+각 트렌드마다: [트렌드명] / [발생 이유] / [시장 영향도 ★1~5] / [지속 기간 예측]
+
+### 3. 아직 덜 공략된 기회 5개
+각 기회마다: [기회 영역] / [현재 공백 이유] / [선점 난이도] / [예상 수익성]
+
+### 4. 이미 돈이 흐르는 영역 (즉시 진입 가능)
+- 검증된 수익 모델과 대표 플레이어 함께 표시
+
+### 5. 한 줄 전략 결론
+지금 이 시장에서 신규 진입자가 취해야 할 단 하나의 포지셔닝</pre>
+    </div>
+
+    <!-- 2 -->
+    <div class="biz-card">
+      <div class="biz-header">
+        <div class="biz-num">02</div>
+        <div>
+          <div class="biz-title">문제 우선순위 엔진</div>
+          <div class="biz-when">📌 언제 써요? — 어떤 문제를 먼저 풀어야 할지 모를 때, 사업 방향을 좁혀야 할 때</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p2')">복사</button>
+      </div>
+      <div class="biz-desc">
+        아마추어는 아무 문제나 풀고, 전문가는 돈 되는 문제만 푼다는 원칙. 긴급도 × 지불 의향 × 성장 속도를 점수화해서 지금 당장 집중해야 할 문제 1순위를 찾아줘요.
+      </div>
+      <pre class="biz-prompt" id="p2">당신은 시장 문제 우선순위 전략가입니다.
+
+분석 대상 산업: "[여기에 산업명 입력]"
+
+## 출력 형식
+
+### 핵심 문제 10개 우선순위 매트릭스
+
+| # | 문제 | 긴급도(1-10) | 지불의향(1-10) | 성장속도(1-10) | 총점 | 실제 불평 여부 |
+|---|------|------------|--------------|--------------|------|--------------|
+
+점수 기준:
+- 긴급도: 지금 당장 해결 안 하면 손해가 생기는 정도
+- 지불의향: 이 문제에 돈을 쓸 의향이 얼마나 높은지
+- 성장속도: 앞으로 이 문제가 더 커질 가능성
+
+### TOP 3 집중 공략 문제
+각 문제마다:
+- 왜 이 문제가 돈이 되는가
+- 현재 대안(경쟁자)의 한계
+- 내가 파고들 수 있는 각도
+
+### 즉시 실행 권고
+지금 당장 검증해야 할 가설 1문장</pre>
+    </div>
+
+    <!-- 3 -->
+    <div class="biz-card">
+      <div class="biz-header">
+        <div class="biz-num">03</div>
+        <div>
+          <div class="biz-title">고전환 오퍼 설계 프레임워크</div>
+          <div class="biz-when">📌 언제 써요? — 상품/서비스 가격 설정할 때, 랜딩페이지 만들 때, 판매 문구 쓸 때</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p3')">복사</button>
+      </div>
+      <div class="biz-desc">
+        Alex Hormozi의 핵심 원칙 — "좋은 제품은 팔리지만, 강력한 오퍼는 돈을 찍어낸다." 단순 상품 설명이 아니라, 고객이 안 살 이유를 없애는 구조로 설계해줘요. 랜딩페이지 그대로 쓸 수 있는 형태로 출력.
+      </div>
+      <pre class="biz-prompt" id="p3">당신은 Alex Hormozi 스타일의 오퍼 설계 전문가입니다.
+
+해결할 문제: "[여기에 문제 입력 예: 유아 발달 분석을 혼자 못 하는 학부모]"
+타겟 고객: "[여기에 타겟 입력 예: 3-7세 자녀를 둔 30대 엄마]"
+
+## 랜딩페이지 구조로 출력
+
+### 헤드라인 (3가지 버전)
+A안 (공포 자극형):
+B안 (욕망 자극형):
+C안 (호기심 자극형):
+
+### 이상적 고객 정의
+- 인구통계:
+- 핵심 페인포인트 (밤에 혼자 고민하는 것):
+- 비밀스러운 욕망 (말 못하지만 원하는 것):
+- 이미 시도해봤지만 실패한 것:
+
+### 가치 제안 (30초 엘리베이터 피치)
+[타겟]를 위한 [결과]를 [기간] 안에 [차별점]으로 달성하는 [상품명]
+
+### 가격 전략
+| 티어 | 가격 | 포함 내용 | 타겟 |
+|------|------|----------|------|
+| 입문 | | | |
+| 핵심 | | | |
+| 프리미엄 | | | |
+
+### 리스크 제거 요소
+- 보장 문구:
+- 반론 극복 (사람들이 안 사는 이유 3가지 + 반박):
+
+### 경쟁사 대비 우위
+"우리만 할 수 있는 것" 한 문장:
+
+### CTA (행동 유도 문구)
+지금 클릭/신청해야 하는 이유:</pre>
+    </div>
+
+    <!-- 4 -->
+    <div class="biz-card">
+      <div class="biz-header">
+        <div class="biz-num">04</div>
+        <div>
+          <div class="biz-title">30일 100만 도달 유통 전략</div>
+          <div class="biz-when">📌 언제 써요? — 새 채널/상품 론칭할 때, SNS 성장 전략 짤 때</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p4')">복사</button>
+      </div>
+      <div class="biz-desc">
+        노력보다 레버리지. 열심히 하는 게 아니라 구조를 만들어야 한다는 Growth Hacker 원칙. 유기적 바이럴 + 유료 광고를 어떻게 섞어야 폭발적으로 퍼지는지 일별 실행 계획으로 뽑아줘요.
+      </div>
+      <pre class="biz-prompt" id="p4">당신은 시리얼 앙트러프러너 출신 성장 전략가입니다. 노력보다 레버리지를 중심으로 사고하세요.
+
+아이디어/상품: "[여기에 입력 예: AI로 만든 유아 발달 분석 리포트]"
+현재 팔로워/자산: "[현재 상황 입력 예: 인스타 300명, 예산 없음]"
+목표: 30일 안에 100만 명 도달
+
+## 출력 형식
+
+### 핵심 유입 채널 TOP 5
+각 채널마다:
+| 채널 | 콘텐츠 형태 | 예상 도달 | 레버리지 포인트 | 유기/유료 |
+|------|-----------|---------|--------------|---------|
+
+### 주차별 실행 로드맵
+**1주차 (기반 구축):** 
+**2주차 (바이럴 점화):**
+**3주차 (증폭):**
+**4주차 (수확):**
+
+### 일별 핵심 액션 (처음 7일)
+Day 1: / Day 2: / Day 3: / Day 4: / Day 5: / Day 6: / Day 7:
+
+### 레버리지 포인트 3개
+(혼자 하면 100, 이걸 쓰면 10,000이 되는 것)
+
+### 실패 시나리오 & 플랜B</pre>
+    </div>
+
+    <!-- 5 -->
+    <div class="biz-card">
+      <div class="biz-header">
+        <div class="biz-num">05</div>
+        <div>
+          <div class="biz-title">바이럴 콘텐츠 엔진</div>
+          <div class="biz-when">📌 언제 써요? — 쓰레드/인스타/유튜브 콘텐츠 막힐 때, 훅 아이디어 필요할 때</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p5')">복사</button>
+      </div>
+      <div class="biz-desc">
+        콘텐츠는 매번 새로 만드는 게 아니라 반복 가능한 구조를 만드는 것. 공포·지위·호기심 같은 감정 트리거를 어떻게 섞어야 사람들이 자발적으로 공유하는지 시스템으로 뽑아줘요.
+      </div>
+      <pre class="biz-prompt" id="p5">당신은 바이럴 콘텐츠 시스템 설계 전문가입니다. 반복 가능한 구조를 만드세요.
+
+타겟 채널 & 주제: "[여기에 입력 예: 쓰레드 — 육아+AI 활용]"
+타겟 오디언스: "[여기에 입력 예: 30대 워킹맘]"
+
+## 출력 형식
+
+### 고정 훅 20개 (첫 1~2줄)
+감정별로 분류:
+🔴 공포/손실 (5개):
+🟡 지위/인정 (5개):
+🟢 호기심/반전 (5개):
+🔵 공감/위로 (5개):
+
+### 콘텐츠 포맷 10개
+각 포맷마다: [포맷명] / [구조] / [예시 제목] / [최적 플랫폼]
+
+### 감정 트리거 매핑
+| 감정 | 왜 공유하는가 | 예시 표현 | 주의할 점 |
+|------|------------|---------|---------|
+
+### 바이럴 공식 3가지
+(이 공식대로 쓰면 조회수 터지는 패턴)
+
+### 1주일 콘텐츠 캘린더 템플릿
+월: / 화: / 수: / 목: / 금: / 토: / 일:
+
+### 절대 하지 말 것 (조회수 죽이는 패턴)</pre>
+    </div>
+
+    <!-- 6 -->
+    <div class="biz-card">
+      <div class="biz-header">
+        <div class="biz-num">06</div>
+        <div>
+          <div class="biz-title">경쟁자 약점 분석 맵</div>
+          <div class="biz-when">📌 언제 써요? — 시장 진입 전, 포지셔닝 잡을 때, 경쟁사 대비 차별점 찾을 때</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p6')">복사</button>
+      </div>
+      <div class="biz-desc">
+        잘하는 것보다 약한 곳을 파고드는 게 신규 진입자의 정석. 경쟁자들이 놓치고 있는 고객층과 포지셔닝 공백을 찾아서 내가 들어갈 틈을 만들어줘요.
+      </div>
+      <pre class="biz-prompt" id="p6">당신은 경쟁 인텔리전스 전문가입니다. 냉정하게 분석하세요.
+
+분석 시장: "[여기에 입력 예: 온라인 유아 발달 상담 서비스]"
+
+## 출력 형식
+
+### 상위 경쟁자 5개 분석표
+| 경쟁자명 | 잘하는 것 | 명확한 약점 | 놓친 고객층 | 포지셔닝 | 가격대 |
+|---------|---------|-----------|-----------|---------|------|
+
+### 포지셔닝 공백 지도
+(경쟁자들이 아무도 없는 영역 시각적으로 표현)
+X축: [가격 저↔고]
+Y축: [대중적↔전문적]
+→ 내가 들어갈 최적 좌표와 이유
+
+### 고객 불만 분석
+경쟁자 리뷰에서 반복되는 불만 TOP 5 (실제 고객 언어로)
+
+### 시장 장악 전략
+- 단기 (0-3개월): 이것부터 치고 들어가라
+- 중기 (3-12개월): 이걸로 자리를 굳혀라
+- 장기 (1년+): 이 해자를 만들어라
+
+### 내가 이길 수 있는 단 하나의 이유</pre>
+    </div>
+
+    <!-- 7 -->
+    <div class="biz-card">
+      <div class="biz-header">
+        <div class="biz-num">07</div>
+        <div>
+          <div class="biz-title">월 1억 스케일업 시스템</div>
+          <div class="biz-when">📌 언제 써요? — 사업이 어느 정도 돌아갈 때, 혼자 하는 한계 느낄 때, 자동화 계획 짤 때</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p7')">복사</button>
+      </div>
+      <div class="biz-desc">
+        사람이 하면 선형 성장, 시스템이 하면 지수 성장. 자동화할 것 → 위임할 것 → 시스템화할 것 순서로 쪼개서, 월 1억까지 가는 구체적인 로드맵을 뽑아줘요.
+      </div>
+      <pre class="biz-prompt" id="p7">당신은 운영 시스템 설계 전문가입니다. 사람 의존도를 줄이고 시스템으로 확장하는 것을 목표로 합니다.
+
+현재 사업: "[여기에 입력 예: AI 유아 발달 분석 온라인 상담]"
+현재 월매출: "[여기에 입력]"
+목표 월매출: 1억원
+
+## 출력 형식
+
+### 현재 → 목표 갭 분석
+| 항목 | 현재 | 1억 달성 시 필요 | 갭 |
+|------|------|----------------|---|
+| 월 고객수 | | | |
+| 객단가 | | | |
+| 전환율 | | | |
+| 팀 규모 | | | |
+
+### 즉시 자동화할 것 TOP 5
+(사람이 하고 있지만 AI/툴로 대체 가능한 것)
+각 항목: [업무] / [자동화 방법] / [절약 시간] / [추천 툴]
+
+### 위임 로드맵
+| 시점 | 채용/위임할 역할 | 월 비용 | 기대 효과 |
+|------|--------------|--------|---------|
+
+### 구축할 시스템 3가지
+(이게 없으면 성장할수록 더 힘들어지는 것)
+
+### 예상 병목 & 해결책
+| 구간 | 병목 | 해결책 |
+|------|------|------|
+| 0→1000만 | | |
+| 1000만→5000만 | | |
+| 5000만→1억 | | |
+
+### 90일 실행 로드맵
+**Month 1 (기반):**
+**Month 2 (증폭):**
+**Month 3 (수확):**
+
+### 경고: 절대 하지 말 것
+(스케일업 과정에서 흔히 망하는 실수)</pre>
+    </div>
+
+    <div class="biz-tip">
+      💡 <strong>사용 팁</strong> — OO 안에 내 상황을 구체적으로 넣을수록 답변 퀄리티가 올라가요. 예를 들어 "유아교육 산업" 보다 "3-7세 대상 온라인 인지발달 상담 서비스"처럼 좁게 넣으면 훨씬 날카로운 분석이 나와요!
+    </div>
+  </div>
+
+</main>
+
+<button class="scrolltop" id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrolltop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  function copyPrompt(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      btn.textContent = '✅ 복사됨!';
+      btn.style.background = 'rgba(52,211,153,.2)';
+      btn.style.borderColor = '#34d399';
+      btn.style.color = '#34d399';
+      setTimeout(() => {
+        btn.textContent = '복사';
+        btn.style.background = '';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
